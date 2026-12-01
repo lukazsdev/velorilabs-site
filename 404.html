@@ -2,15 +2,95 @@
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Page not found · Velori Labs</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#08080b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      @font-face {
+        font-family: 'Space Grotesk';
+        src: url('/fonts/space-grotesk-var.woff2') format('woff2');
+        font-weight: 300 700;
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        padding: 24px;
+        box-sizing: border-box;
+        background:
+          radial-gradient(60vmin circle at 50% 38%, rgba(132, 112, 255, 0.18), rgba(132, 112, 255, 0) 70%),
+          #08080b;
+        color: #ededf0;
+        font: 400 17px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        text-align: center;
+        -webkit-font-smoothing: antialiased;
+      }
+      svg {
+        display: block;
+        width: 96px;
+        height: auto;
+        margin: 0 auto 28px;
+        overflow: visible;
+      }
+      path {
+        fill: none;
+        stroke: #ededf0;
+        stroke-width: 7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      /* The dot has rolled off the tip. */
+      circle {
+        fill: #a99bff;
+        animation: lost 2.8s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+      }
+      @keyframes lost {
+        to {
+          transform: translate(-28.2px, 0);
+        }
+      }
+      h1 {
+        margin: 0;
+        font: 600 clamp(40px, 9vw, 72px) / 1 'Space Grotesk', system-ui, sans-serif;
+        letter-spacing: -0.04em;
+      }
+      p {
+        margin: 16px 0 0;
+        color: #b1b1bb;
+      }
+      a {
+        color: #ededf0;
+        text-decoration-color: #a99bff;
+        text-underline-offset: 5px;
+      }
+      a:focus-visible {
+        outline: 2px solid #a99bff;
+        outline-offset: 4px;
+        border-radius: 6px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        circle {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <main>
+      <svg viewBox="12 11 42 41" aria-hidden="true">
+        <path d="M17.9 19.2 32 46.1l14.1-26.9" />
+        <circle cx="46.1" cy="19.2" r="5.4" />
+      </svg>
       <h1>Page not found</h1>
-      <p><a href="/">Velori Labs</a></p>
+      <p>There is nothing here. <a href="/">Back to Velori Labs</a></p>
     </main>
   </body>
 </html>

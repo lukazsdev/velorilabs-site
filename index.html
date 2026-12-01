@@ -2,44 +2,274 @@
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Velori Labs</title>
     <meta
       name="description"
-      content="Velori Labs Ltd builds apps for iPhone, including quant blitz. Registered in England and Wales, company number 17529890."
+      content="Velori Labs Ltd builds mobile apps and software products, including quant blitz. Registered in England and Wales, company number 17529890."
     />
     <link rel="canonical" href="https://velorilabs.co.uk/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <meta name="theme-color" content="#0b0b0e" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#08080b" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Velori Labs" />
+    <meta property="og:description" content="We build mobile apps and software products." />
     <meta property="og:url" content="https://velorilabs.co.uk/" />
     <meta property="og:image" content="https://velorilabs.co.uk/img/og.png" />
-    <link rel="preload" href="fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Velori Labs",
+        "legalName": "Velori Labs Ltd",
+        "url": "https://velorilabs.co.uk/",
+        "logo": "https://velorilabs.co.uk/img/mark-512.png",
+        "email": "hello@velorilabs.co.uk"
+      }
+    </script>
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <link rel="stylesheet" href="home.css" />
   </head>
   <body>
-    <main>
-      <img src="favicon.svg" alt="" width="56" height="56" />
-      <h1>Velori Labs</h1>
-      <p class="lede">We build apps for iPhone.</p>
-      <a class="app" href="https://apps.apple.com/app/id6820223409">
-        <img src="img/quant-blitz.png" alt="" width="64" height="64" />
-        <span class="app-text">
-          <span class="app-name">quant blitz</span>
-          <span class="app-tagline">Interview prep for trading and quant dev roles</span>
-          <span class="app-store">App Store ↗</span>
-        </span>
+    <div class="aura" aria-hidden="true"></div>
+    <canvas class="field" id="field" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav" id="nav">
+      <a class="brand" href="#top" aria-label="Velori Labs, back to the top">
+        <svg class="mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+          <rect class="mark-tile" width="64" height="64" rx="14" />
+          <path class="mark-v" d="M17.9 19.2 32 46.1l14.1-26.9" pathLength="1" />
+          <circle class="mark-dot" cx="46.1" cy="19.2" r="5.4" />
+        </svg>
+        <span class="brand-name">Velori Labs</span>
       </a>
-      <p class="contact"><a href="mailto:hello@velorilabs.co.uk">hello@velorilabs.co.uk</a></p>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <div class="story" id="story">
+        <div class="story-pin">
+          <section class="scene scene-hero is-active" data-scene="0" aria-labelledby="hero-title">
+            <div class="art" data-shape="logo">
+              <svg class="art-mark" viewBox="12 11 42 41" aria-hidden="true">
+                <path class="mark-v" d="M17.9 19.2 32 46.1l14.1-26.9" />
+                <circle class="mark-dot" cx="46.1" cy="19.2" r="5.4" />
+              </svg>
+            </div>
+            <div class="copy">
+              <p class="eyebrow" style="--i: 0">Velori Labs Ltd</p>
+              <h1 id="hero-title" data-split>
+                We build <em>mobile apps</em> and <em>software products</em><i class="stop"></i>
+              </h1>
+              <p class="lede" style="--i: 6">
+                A small company that designs, builds and runs its own products.
+              </p>
+              <p class="actions" style="--i: 7">
+                <a class="btn" href="#work"
+                  >See our work
+                  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" />
+                  </svg>
+                </a>
+                <a class="quiet" href="#contact">Get in touch</a>
+              </p>
+            </div>
+          </section>
+
+          <section class="scene scene-mobile" data-scene="1" aria-labelledby="mobile-title">
+            <div class="art" data-shape="phone"></div>
+            <div class="copy">
+              <p class="eyebrow" style="--i: 0"><b>01</b> What we build</p>
+              <h2 id="mobile-title" data-split>Mobile apps<i class="stop"></i></h2>
+              <p class="lede" style="--i: 3">
+                For iPhone and Android. Designed and engineered by us, from the first sketch to the
+                store, and made to be opened every day.
+              </p>
+              <ul class="tags" style="--i: 4">
+                <li>iOS</li>
+                <li>Android</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="scene scene-software" data-scene="2" aria-labelledby="software-title">
+            <div class="art" data-shape="window"></div>
+            <div class="copy">
+              <p class="eyebrow" style="--i: 0"><b>02</b> What we build</p>
+              <h2 id="software-title" data-split>Software products<i class="stop"></i></h2>
+              <p class="lede" style="--i: 3">
+                Products for the web, built end to end: the interface, the systems behind it, and
+                AI where it makes the product better.
+              </p>
+              <ul class="tags" style="--i: 4">
+                <li>Web</li>
+                <li>Backend</li>
+                <li>AI</li>
+              </ul>
+            </div>
+          </section>
+
+          <ol class="rail" aria-hidden="true">
+            <li class="is-on"><span>Velori Labs</span></li>
+            <li><span>Mobile apps</span></li>
+            <li><span>Software products</span></li>
+          </ol>
+
+          <div class="cue" aria-hidden="true">
+            <svg viewBox="12 11 42 41" width="26" height="26">
+              <path class="mark-v" d="M17.9 19.2 32 46.1l14.1-26.9" />
+              <circle class="mark-dot" r="5.4">
+                <animateMotion
+                  dur="2.4s"
+                  repeatCount="indefinite"
+                  calcMode="spline"
+                  keyTimes="0;0.5;1"
+                  keySplines="0.5 0 0.5 1;0.5 0 0.5 1"
+                  keyPoints="0;1;0"
+                  path="M17.9 19.2 32 46.1l14.1-26.9"
+                />
+              </circle>
+            </svg>
+            <span>Scroll</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <header class="head reveal">
+            <p class="eyebrow"><b>03</b> Our work</p>
+            <h2 id="work-title">Live now<i class="stop"></i></h2>
+          </header>
+
+          <article class="product spot reveal">
+            <div class="product-copy">
+              <img class="product-icon" src="img/quant-blitz.png" alt="" width="72" height="72" />
+              <h3>quant blitz</h3>
+              <p class="product-tag">Interview prep for trading and quant dev roles</p>
+              <p class="product-text">
+                Probability, mental maths, market making and C++ in a few minutes a day, with live
+                races and market games to play against friends.
+              </p>
+              <ul class="tags">
+                <li>iPhone</li>
+                <li>Android</li>
+              </ul>
+              <p class="stores">
+                <a
+                  class="store"
+                  href="https://apps.apple.com/app/quant-blitz-interview-prep/id6820223409"
+                  >App Store <span aria-hidden="true">↗</span></a
+                >
+                <a
+                  class="store"
+                  href="https://play.google.com/store/apps/details?id=com.qdevblitz.app"
+                  >Google Play <span aria-hidden="true">↗</span></a
+                >
+                <a class="store store-quiet" href="https://quantblitz.app/"
+                  >quantblitz.app <span aria-hidden="true">↗</span></a
+                >
+              </p>
+            </div>
+            <div class="product-art">
+              <figure class="device">
+                <div class="phone">
+                  <i class="key k1"></i><i class="key k2"></i><i class="key k3"></i
+                  ><i class="key k4"></i>
+                  <div class="bezel">
+                    <div class="screen">
+                      <video
+                        muted
+                        loop
+                        playsinline
+                        preload="none"
+                        poster="img/qb-pit.jpg"
+                        width="440"
+                        height="956"
+                        aria-label="A market making game in quant blitz"
+                      >
+                        <source src="img/qb-pit.mp4" type="video/mp4" />
+                      </video>
+                      <i class="island"></i><i class="sheen"></i>
+                    </div>
+                  </div>
+                </div>
+                <figcaption><i class="live"></i>Live market making</figcaption>
+              </figure>
+              <figure class="device">
+                <div class="phone">
+                  <i class="key k1"></i><i class="key k2"></i><i class="key k3"></i
+                  ><i class="key k4"></i>
+                  <div class="bezel">
+                    <div class="screen">
+                      <video
+                        muted
+                        loop
+                        playsinline
+                        preload="none"
+                        poster="img/qb-race.jpg"
+                        width="440"
+                        height="956"
+                        aria-label="A mental maths race in quant blitz"
+                      >
+                        <source src="img/qb-race.mp4" type="video/mp4" />
+                      </video>
+                      <i class="island"></i><i class="sheen"></i>
+                    </div>
+                  </div>
+                </div>
+                <figcaption><i class="live"></i>Live maths races</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <div class="next spot reveal">
+            <svg viewBox="12 11 42 41" width="30" height="30" aria-hidden="true">
+              <path class="mark-v" d="M17.9 19.2 32 46.1l14.1-26.9" />
+              <circle class="mark-dot" cx="46.1" cy="19.2" r="5.4" />
+            </svg>
+            <p><strong>More in the lab.</strong> New products are in the works.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="art" data-shape="logo">
+          <svg class="art-mark" viewBox="12 11 42 41" aria-hidden="true">
+            <path class="mark-v" d="M17.9 19.2 32 46.1l14.1-26.9" />
+            <circle class="mark-dot" cx="46.1" cy="19.2" r="5.4" />
+          </svg>
+        </div>
+        <div class="contact-copy reveal">
+          <p class="eyebrow"><b>04</b> Contact</p>
+          <h2 id="contact-title">Say hello<i class="stop"></i></h2>
+          <p class="mail">
+            <a href="mailto:hello@velorilabs.co.uk">hello@velorilabs.co.uk</a>
+            <button class="copy-btn" type="button" data-copy="hello@velorilabs.co.uk" hidden>
+              <span class="copy-label">Copy</span>
+            </button>
+          </p>
+        </div>
+      </section>
     </main>
-    <footer>
-      <p>
+
+    <footer class="foot">
+      <p class="legal">
         © 2026 Velori Labs Ltd · Registered in England and Wales · Company number 17529890
       </p>
+      <p class="foot-word" aria-hidden="true">Velori Labs</p>
     </footer>
+
+    <script src="home.js" defer></script>
   </body>
 </html>
